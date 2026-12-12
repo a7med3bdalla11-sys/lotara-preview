@@ -205,3 +205,42 @@ body { background: #ffffff; color: #000000; }
     font: inherit; font-size: 13px; font-weight: 600; letter-spacing: .02em; color: #000;
 }
 .grid-products__cell { display: block; }
+
+/* --- The desktop rail: the same tree, as a real column beside the content -------------------
+   Gated at 1100px; below that the phone drawer carries it. The page is padded rather than
+   overlaid, so the hero, the banner row and the product grid all narrow to fit. */
+.mh__rail { display: none; }
+@media (min-width: 1100px) {
+    body { padding-inline-start: 300px; }
+    .mh__rail {
+        display: block; position: fixed; inset-block-start: 0; inset-inline-start: 0;
+        width: 300px; height: 100vh; overflow-y: auto;
+        background: #fff; border-inline-end: 1px solid #e6e6e6;
+        padding: 18px 20px 40px; z-index: 40;
+    }
+    .mh__rail .navtree__tabs { margin-block-start: 0; }
+    .mh__nav { display: none; }
+}
+.navtree__tabs { display: flex; gap: 22px; border-block-end: 1px solid #e6e6e6; margin-block: 8px 0; }
+.navtree__tab {
+    background: none; border: 0; padding: 14px 0 12px; cursor: pointer;
+    font: inherit; font-size: 15px; font-weight: 600; color: #6b6b6b;
+    border-block-end: 2px solid transparent; margin-block-end: -1px;
+}
+.navtree__tab.is-on { color: #000; border-block-end-color: #000; }
+.navtree__list { list-style: none; margin: 0; padding: 0; }
+.navtree__list li { border-block-end: 1px solid #e6e6e6; }
+.navtree__list a {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    min-height: 52px; color: #000; text-decoration: none; font-size: 15px;
+}
+.navtree__chev { width: 16px; height: 16px; stroke: #8a8a8a; fill: none; stroke-width: 1.4; flex: 0 0 auto; }
+.navtree__more-row { border-block-end: 1px solid #e6e6e6; }
+.navtree__more {
+    display: inline-block; background: none; border: 0; cursor: pointer; padding: 16px 0;
+    font: inherit; font-size: 13px; font-weight: 600; color: #000;
+    border-block-end: 1px solid #000; margin-block: 4px;
+}
+.navtree__list--secondary { border-block-start: 1px solid #d9d9d9; margin-block-start: 22px; padding-block-start: 6px; }
+.navtree__stores a { min-height: 56px; font-size: 16px; font-weight: 600; }
+.navtree__plain { display: flex; align-items: center; min-height: 46px; font-size: 14px; color: #8a8a8a; }
