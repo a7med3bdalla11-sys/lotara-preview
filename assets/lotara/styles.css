@@ -1138,3 +1138,9 @@ body.sheet-open .sheet { display: block; }
 .catgroup__foot { display: flex; justify-content: flex-start; margin-block-start: var(--s-4); }
 .catgroup__more { background: none; border: 0; padding: 0; cursor: pointer; font-family: var(--font-body); font-size: var(--fs-small); color: var(--navy); border-block-end: 1px solid currentColor; line-height: 1.6; }
 .cat[hidden] { display: none; }
+
+/* --- Ad banner slot: driven by the campaign table, absent when nothing is live ------- */
+.adslot { margin-block: var(--s-6) var(--s-2); }
+.adslot__link { display: block; }
+.adslot__img { display: block; width: 100%; aspect-ratio: 16 / 5; object-fit: cover; }
+@media (max-width: 768px) { .adslot__img { aspect-ratio: 2 / 1; } }

@@ -34,6 +34,7 @@ body { overflow-x: clip; }
 
 /* A shop with no cover still gets a header: the plate sits on the paper ground, not in a white box. */
 .shophead__plate--bare { margin-block-start: var(--s-6); }
+.shophead__line--role { color: var(--ink-50); }
 .shophead__line { max-width: 62ch; margin-block: var(--s-4) var(--s-2); font-size: var(--fs-small); line-height: 1.9; color: var(--ink-70); }
 
 /* --- Product page: the design's proportions on Bagisto's gallery and option controls -------- */
