@@ -1,0 +1,146 @@
+/* ==========================================================================
+   LOTARA — design tokens
+   Every value the interface uses. Nothing hard-coded in styles.css.
+   ========================================================================== */
+
+/* --- Typeface -------------------------------------------------------------
+   IBM Plex Sans Arabic (SIL Open Font License 1.1).
+   https://github.com/IBM/plex  ·  Google Fonts: "IBM Plex Sans Arabic"
+   Weights carried: 200 / 300 / 400 / 500 / 600 / 700
+   Files live in /fonts, self-hosted (no network at render time).
+   ------------------------------------------------------------------------- */
+@font-face { font-family: "Plex Arabic"; src: url("fonts/IBMPlexSansArabic-ExtraLight.ttf") format("truetype"); font-weight: 200; font-display: block; }
+@font-face { font-family: "Plex Arabic"; src: url("fonts/IBMPlexSansArabic-Light.ttf") format("truetype"); font-weight: 300; font-display: block; }
+@font-face { font-family: "Plex Arabic"; src: url("fonts/IBMPlexSansArabic-Regular.ttf") format("truetype"); font-weight: 400; font-display: block; }
+@font-face { font-family: "Plex Arabic"; src: url("fonts/IBMPlexSansArabic-Medium.ttf") format("truetype"); font-weight: 500; font-display: block; }
+@font-face { font-family: "Plex Arabic"; src: url("fonts/IBMPlexSansArabic-SemiBold.ttf") format("truetype"); font-weight: 600; font-display: block; }
+@font-face { font-family: "Plex Arabic"; src: url("fonts/IBMPlexSansArabic-Bold.ttf") format("truetype"); font-weight: 700; font-display: block; }
+
+:root {
+  /* --- Colour -------------------------------------------------------------
+     Owner's palette, 11 Dec brief, taken verbatim: brand #26364A, ground
+     #F7F4ED, soft beige #E8DFD1, type #252525, accent #B98265, paper #FFFFFF.
+     Two derived values only, both recorded in tokens.md:
+       --cream-line  beige stepped down so a hairline is visible on the ground
+       --accent-deep the accent stepped down for small text, because #B98265 on
+                     cream is 2.9:1 and fails for type. The owner's #B98265 is
+                     untouched and still carries the tag fill and the marks.
+     Hierarchy is carried by size and weight, not by colour.
+     ---------------------------------------------------------------------- */
+  --navy:        #26364A;  /* brand, from the brief */
+  --navy-deep:   #1B2938;  /* pressed / hover */
+  --brand-fill:  #26364A;  /* solid button fill (= brand in light) */
+  --brand-fill-hover: #1B2938;
+  /* derived: the primary action. In light it is the brand; in dark it inverts to
+     the lightest surface on the page, because a pale blue-grey button read as
+     disabled next to outlined size cells. */
+  --cta-fill: #26364A;
+  --cta-fill-hover: #1B2938;
+  --cta-ink: #F7F4ED;
+  --navy-soft:   #3C4A5E;
+  --cream:       #F7F4ED;  /* page ground */
+  --cream-deep:  #E8DFD1;  /* recessed panel, summary blocks */
+  --cream-line:  #DED4C4;  /* hairline on cream (derived) */
+  --paper:       #FFFFFF;  /* product ground */
+  --ink:         #252525;  /* primary type */
+  --ink-70:      #4E4E4E;  /* body copy */
+  --ink-50:      #7A7873;  /* meta, counts */
+  --ink-30:      #A9A6A0;  /* disabled */
+  --clay:        #B98265;  /* accent: reductions, removal */
+  --accent-deep: #96603F;  /* derived: accent as type, 4.6:1 on cream */
+  --on-dark:     #F7F4ED;
+  --on-dark-60:  rgba(247, 244, 237, .62);
+  --rule:        #252525;  /* 1px structural rule (ink in light) */
+  --img-filter:  none;
+
+  /* --- Type scale ---------------------------------------------------------
+     Display sizes are optical: light weights at large sizes, medium at small.
+     Line heights are set for Arabic (taller ascenders than Latin).
+     ---------------------------------------------------------------------- */
+  --font-sans: "Plex Arabic", "Noto Sans Arabic", system-ui, sans-serif;
+
+  --fs-display: 64px;   --lh-display: 1.08;  --fw-display: 300;
+  --fs-h1:      42px;   --lh-h1:      1.14;  --fw-h1:      300;
+  --fs-h2:      30px;   --lh-h2:      1.28;  --fw-h2:      400;
+  --fs-h3:      19px;   --lh-h3:      1.45;  --fw-h3:      500;
+  --fs-lead:    17px;   --lh-lead:    1.85;  --fw-lead:    300;
+  --fs-body:    15px;   --lh-body:    1.85;  --fw-body:    400;
+  --fs-small:   13px;   --lh-small:   1.7;   --fw-small:   400;
+  --fs-micro:   11px;   --lh-micro:   1.5;   --fw-micro:   500;
+
+  --tracking-display: -0.005em;
+  --tracking-micro:    0.14em;   /* small caps-like labels */
+  --tracking-nav:      0.02em;
+
+  /* --- Spacing scale (4px base) ------------------------------------------ */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+  --s-9: 96px;
+  --s-10: 128px;
+
+  /* --- Radii --------------------------------------------------------------
+     Square by default. 2px is the only softening in the system; the pill is
+     reserved for the cart badge and colour dots.
+     ---------------------------------------------------------------------- */
+  --r-none: 0;
+  --r-xs:   2px;
+  --r-pill: 999px;
+
+  /* --- Layout ------------------------------------------------------------- */
+  --page-max: 1360px;
+  --gutter:   40px;
+  --gutter-sm: 20px;
+  --header-h: 78px;
+
+  /* --- Motion ------------------------------------------------------------- */
+  --ease: cubic-bezier(.2, .6, .2, 1);
+  --dur:  180ms;
+}
+
+/* --- Breakpoints (documented, used as max-width in styles.css) ------------
+   --bp-xs:  480px   single column, 16px gutters
+   --bp-sm:  768px   stacked layouts, 2-up product grids
+   --bp-md: 1024px   filters collapse, hero stacks
+   --bp-lg: 1280px   full desktop grid
+   ------------------------------------------------------------------------- */
+
+/* --- Dark mode -------------------------------------------------------------
+   Its own system, not an inversion. Four surfaces (#171B22 page, #222833
+   section, #293241 elevated, #333B49 hairline), the brand moves from fill to
+   accent (#A9B9C9), the accent warms (#C99577), solid buttons invert to light
+   fill with dark type, and photography is pulled down so a white studio ground
+   does not punch a hole in the page. No shadows in either mode: elevation is
+   the surface step plus the hairline.
+   ------------------------------------------------------------------------- */
+[data-theme="dark"] {
+  --navy:        #A9B9C9;
+  --navy-deep:   #94A6B8;
+  /* derived: one step stronger than #A9B9C9 so the fill separates from the
+     page in dark; #A9B9C9 read washed against #171B22. Label #171B22 stays 9:1. */
+  --brand-fill:  #B6C4D2;
+  --brand-fill-hover: #C7D2DC;
+  --cta-fill: #F7F4ED;
+  --cta-fill-hover: #EDE7DB;
+  --cta-ink: #171B22;
+  --navy-soft:   #7E8C9C;
+  --cream:       #171B22;
+  --cream-deep:  #222833;
+  --cream-line:  #333B49;
+  --paper:       #293241;
+  --ink:         #F5F3EF;
+  --ink-70:      #B8C0CA;
+  --ink-50:      #8E97A3;
+  --ink-30:      #5C6572;
+  --clay:        #C99577;
+  --accent-deep: #C99577;
+  --on-dark:     #171B22;
+  --on-dark-60:  rgba(23, 27, 34, .6);
+  --rule:        #3A4351;
+  --img-filter:  brightness(.92) saturate(.96);
+}

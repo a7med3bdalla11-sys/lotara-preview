@@ -1,0 +1,219 @@
+/* LOTARA shell: the few rules the store's own markup needs on top of the design system. */
+@media (max-width: 768px) {
+  .header .nav,
+  .header .hsearch { display: none; }
+  .header.is-searching .hsearch { display: flex; grid-column: 1 / -1; order: 3; margin-block-start: var(--s-2); border-block-end: 1px solid var(--line); }
+  .header.is-searching .hsearch input { width: 100%; font-size: 15px; }
+  .header__inner { grid-template-columns: 1fr auto; }
+}
+.header__logo img { height: 34px; width: auto; }
+.icon-btn__count[hidden] { display: none; }
+
+/* Bagisto's skip link parks itself outside the viewport and gives a 390 page a 16px sideways
+   scroll. Clipping the body keeps the link working (it is focusable) without the scrollbar. */
+body { overflow-x: clip; }
+
+/* The bar is phone navigation only; the design hides it above 768. */
+@media (min-width: 769px) { .bottomnav { display: none !important; } }
+
+/* Keep the phone bottom bar from covering the last row of the footer. */
+@media (max-width: 768px) { body { padding-block-end: 64px; } }
+
+/* The footer contact block: the number sits beside the link, selectable. */
+.footer__contact { display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-block-start:10px; }
+.footer__number { font-size:14px; letter-spacing:.02em; user-select:all; }
+
+/* A colour dot is the design's span inside our link, so the link must not change its shape. */
+.colorgrid .colordot { display: inline-flex; padding: 0; border: 0; background: none; }
+.colorgrid .colordot span { display: block; inline-size: 22px; block-size: 22px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--cream-line); }
+.colorgrid .colordot.is-on span { box-shadow: 0 0 0 2px var(--navy), inset 0 0 0 1px var(--cream-line); }
+
+/* The sort control belongs level with the rail's first group, not a band of empty page below it. */
+.listing__main .filterbar { margin-block-end: 0; }
+.listing .toolbar { margin-block-start: 0; }
+
+/* A shop with no cover still gets a header: the plate sits on the paper ground, not in a white box. */
+.shophead__plate--bare { margin-block-start: var(--s-6); }
+.shophead__line { max-width: 62ch; margin-block: var(--s-4) var(--s-2); font-size: var(--fs-small); line-height: 1.9; color: var(--ink-70); }
+
+/* --- Product page: the design's proportions on Bagisto's gallery and option controls -------- */
+.lotara-pdp { padding-block: 40px 96px; }
+.pdp__info .pdp__shop { font-size: var(--fs-small); color: var(--ink-50); margin-block-end: 6px; }
+.pdp__info .pdp__shop a { color: var(--navy); border-block-end: 1px solid var(--cream-line); }
+.pdp__gallery .pdp__main,
+.pdp .sticky > div:first-child img,
+.pdp .sticky img { border-radius: 0; }
+
+/* The gallery keeps Bagisto's behaviour; these rules give it the design's frame. */
+.pdp [class*="flex-24"] img,
+.pdp [class*="flex-24"] video { border-radius: 0 !important; border: 1px solid var(--cream-line) !important; }
+.pdp [class*="flex-24"] .border-navyBlue { border-color: var(--navy) !important; }
+
+/* The native select is the form's real control; the cells are what the shopper sees. */
+.lotara-hidden-select { position: absolute; inline-size: 1px; block-size: 1px; opacity: 0; pointer-events: none; }
+
+.pdp .sizes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-block-start: 10px; }
+.pdp .size-cell {
+    appearance: none; background: var(--paper); border: 1px solid var(--cream-line); color: var(--ink);
+    font-family: inherit; font-size: var(--fs-small); padding-block: 10px; cursor: pointer; border-radius: 0;
+    transition: border-color var(--dur) var(--ease), background var(--dur) var(--ease);
+}
+.pdp .size-cell:hover { border-color: var(--navy); }
+.pdp .size-cell.is-on { background: var(--brand-fill); border-color: var(--brand-fill); color: var(--cta-ink); }
+.pdp .size-cell.is-off { color: var(--ink-50); text-decoration: line-through; border-style: dashed; cursor: not-allowed; }
+[data-theme="dark"] .pdp .size-cell { background: transparent; color: var(--ink); border-color: var(--cream-line); }
+[data-theme="dark"] .pdp .size-cell.is-off { color: var(--ink-30); }
+
+.pdp__notes { list-style: none; margin: var(--s-5) 0 0; padding: 0; display: grid; gap: 8px; }
+.pdp__notes li { display: flex; align-items: center; gap: 10px; font-size: var(--fs-small); color: var(--ink-70); }
+.pdp__notes svg { inline-size: 18px; block-size: 18px; stroke: currentColor; fill: none; stroke-width: 1.3; flex: none; }
+
+/* The skip link parks itself far outside the viewport; clipping the root keeps it from widening the page. */
+html { overflow-x: clip; }
+
+.pdp .size-hint { font-size: var(--fs-small); color: var(--ink-50); margin-block-start: 8px; }
+
+/* The page ground follows the theme; Bagisto pins its own surfaces white. */
+.lotara-main { background: var(--cream); color: var(--ink); }
+[data-theme="dark"] .lotara-main,
+[data-theme="dark"] #app,
+[data-theme="dark"] body { background: var(--cream); color: var(--ink); }
+[data-theme="dark"] .pdp__info,
+[data-theme="dark"] .pdp__info .rich-text,
+[data-theme="dark"] .pdp__info .rich-text * { color: var(--ink); }
+[data-theme="dark"] .pdp .bg-white { background: var(--paper) !important; color: var(--ink) !important; }
+
+/* Bagisto's tab strip keeps its own white bar; in dark it follows the page. */
+[data-theme="dark"] .lotara-main [class*="tabs"],
+[data-theme="dark"] .lotara-main .tabs { background: var(--cream) !important; color: var(--ink) !important; border-color: var(--cream-line) !important; }
+[data-theme="dark"] .lotara-main [class*="tabs"] * { color: var(--ink) !important; }
+
+/* The product tab bar itself is Bagisto's bg-zinc-100 with zinc-600 labels; in dark it takes the page ground
+   and the design's ink, and the selected tab keeps a visible rule instead of text-black on a dark bar. */
+[data-theme="dark"] .lotara-main .bg-zinc-100 { background: var(--cream-deep) !important; border-bottom: 1px solid var(--cream-line); }
+[data-theme="dark"] .lotara-main .bg-zinc-100 button { color: var(--ink-70) !important; }
+[data-theme="dark"] .lotara-main .bg-zinc-100 button[aria-selected="true"] { color: var(--ink) !important; border-bottom-color: var(--ink) !important; }
+
+/* The accordion heads on the product page carry Bagisto's bg-gray-100; in dark they follow the page. */
+[data-theme="dark"] .lotara-main .bg-gray-100,
+[data-theme="dark"] .lotara-main .bg-gray-50,
+[data-theme="dark"] .lotara-main .bg-white { background: var(--cream-deep) !important; color: var(--ink) !important; }
+[data-theme="dark"] .lotara-main .bg-gray-100 *,
+[data-theme="dark"] .lotara-main .bg-white * { color: var(--ink) !important; }
+
+/* --- Colour is a square swatch, never a name ---------------------------------
+   The owner's rule: a colour is only ever a swatch. No colour name is written on any surface,
+   for the merchant or the shopper. The merchant picks from a wheel (vendor form, later phase);
+   the shopper picks from squares. */
+
+/* Product page: 28px squares, 10px apart, the chosen one ringed in navy 3px off its edge. */
+.pdp .colourlabel { margin-block-end: 10px; font-size: var(--fs-h3); }
+.pdp .colourrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.pdp .colourpick { display: inline-flex; cursor: pointer; line-height: 0; }
+.pdp .colourpick__square {
+    display: block;
+    inline-size: 28px;
+    block-size: 28px;
+    border-radius: 0;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .18);
+}
+.pdp .colourpick.is-on .colourpick__square {
+    outline: 1px solid var(--navy);
+    outline-offset: 3px;
+}
+
+/* Product cards: the same square at 11px, replacing the design's 11px dot. */
+.swatch {
+    inline-size: 11px;
+    block-size: 11px;
+    border-radius: 0;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .18);
+}
+
+/* Filter panel: the same square at 22px. */
+.colorgrid .colordot span {
+    inline-size: 22px;
+    block-size: 22px;
+    border-radius: 0;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .18);
+}
+.colorgrid .colordot.is-on span {
+    box-shadow: 0 0 0 1px var(--navy), inset 0 0 0 1px rgba(0, 0, 0, .18);
+}
+
+/* Cart, confirmation and order lines: a 9px square where the line used to read "اللون: ...". */
+.colourchip {
+    display: inline-block;
+    inline-size: 9px;
+    block-size: 9px;
+    border-radius: 0;
+    vertical-align: middle;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .25);
+}
+
+/* In dark a near-black swatch needs a light hairline to keep an edge. */
+[data-theme="dark"] .pdp .colourpick__square,
+[data-theme="dark"] .swatch,
+[data-theme="dark"] .colorgrid .colordot span,
+[data-theme="dark"] .colourchip {
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .38);
+}
+[data-theme="dark"] .colorgrid .colordot.is-on span {
+    box-shadow: 0 0 0 1px var(--ink), inset 0 0 0 1px rgba(255, 255, 255, .38);
+}
+
+/* The cart's colour square sits on its own line where the colour used to be written; give it the
+   height of a text line so it does not read as a speck floating under the size. */
+.cartcolour { display: flex; align-items: center; justify-content: flex-start; min-block-size: 20px; }
+
+/* --- Buttons: the store's own rules for Bagisto's two button classes ---------
+   Bagisto's compiled stylesheet is not loaded on the pages we mounted, so .primary-button and
+   .secondary-button had no definition at all: they fell back to `button { color: inherit }` and
+   a transparent ground, which is how the navy CTA ended up with dark ink on it (1.25:1).
+   These rules are the definition, in both modes, through the design tokens. */
+button.primary-button,
+a.primary-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--s-2);
+    background-color: var(--cta-fill) !important;
+    color: var(--cta-ink) !important;
+    border: 1px solid var(--cta-fill) !important;
+    border-radius: var(--r-none);
+    font-weight: 500;
+    cursor: pointer;
+}
+button.primary-button:hover,
+a.primary-button:hover { background-color: var(--cta-fill-hover) !important; border-color: var(--cta-fill-hover) !important; color: var(--cta-ink) !important; }
+button.primary-button:disabled { opacity: .55; cursor: default; }
+
+button.secondary-button,
+a.secondary-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--s-2);
+    background-color: transparent !important;
+    color: var(--ink) !important;
+    border: 1px solid var(--navy) !important;
+    /* The same corner as the primary, and a box that grows with its label instead of a fixed
+       width the text can escape. Padding is the design's button padding. */
+    border-radius: var(--r-none);
+    padding-inline: 32px;
+    padding-block: 12px;
+    white-space: nowrap;
+    min-inline-size: max-content;
+    font-weight: 500;
+    cursor: pointer;
+}
+button.secondary-button:hover,
+a.secondary-button:hover { background-color: var(--navy) !important; color: var(--cream) !important; }
+button.secondary-button:disabled { opacity: .55; cursor: default; }
+
+/* The cart line's attributes read as one row: the colour square, then "المقاس: S". The label is
+   never dropped at small widths - a bare "S" makes the shopper guess. */
+.cartopts { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.cartopt { display: inline-flex; align-items: center; gap: 4px; font-size: var(--fs-small); line-height: 1.4; }
+.cartopt__label { color: var(--ink-50); }
+.cartopt__value { color: var(--ink); }
