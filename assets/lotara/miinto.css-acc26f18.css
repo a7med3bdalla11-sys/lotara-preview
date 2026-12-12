@@ -229,19 +229,19 @@ body { background: #ffffff; color: #000000; }
 }
 .navtree__tab.is-on { color: #000; border-block-end-color: #000; }
 .navtree__list { list-style: none; margin: 0; padding: 0; }
-.navtree__list li { border-block-end: 1px solid #e6e6e6; }
+.navtree__list li { border: 0; }
 .navtree__list a {
     display: flex; align-items: center; justify-content: space-between; gap: 12px;
     min-height: 52px; color: #000; text-decoration: none; font-size: 15px;
 }
 .navtree__chev { width: 16px; height: 16px; stroke: #8a8a8a; fill: none; stroke-width: 1.4; flex: 0 0 auto; }
-.navtree__more-row { border-block-end: 1px solid #e6e6e6; }
+.navtree__more-row { border: 0; }
 .navtree__more {
     display: inline-block; background: none; border: 0; cursor: pointer; padding: 16px 0;
     font: inherit; font-size: 13px; font-weight: 600; color: #000;
-    border-block-end: 1px solid #000; margin-block: 4px;
+    border-block-end: 1px solid transparent; margin-block: 4px;
 }
-.navtree__list--secondary { border-block-start: 1px solid #d9d9d9; margin-block-start: 22px; padding-block-start: 6px; }
+.navtree__list--secondary { border-block-start: 1px solid #e8e8e8; margin-block-start: 10px; padding-block-start: 10px; }
 .navtree__stores a { min-height: 56px; font-size: 16px; font-weight: 600; }
 .navtree__plain { display: flex; align-items: center; min-height: 46px; font-size: 14px; color: #8a8a8a; }
 
@@ -254,3 +254,5 @@ body { background: #ffffff; color: #000000; }
 /* A row that only navigates does not get a chevron: a chevron promises a drill-down. */
 .navtree__list a .navtree__chev { display: none; }
 .navtree__list--secondary a .navtree__chev { display: block; }
+
+.navtree__more:hover, .navtree__more:active { border-block-end-color: #000; }
