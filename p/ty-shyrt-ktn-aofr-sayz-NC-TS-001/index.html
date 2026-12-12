@@ -256,4 +256,90 @@
         </div>
     
 
-</body></html>
+<script id="shell-inline">/*
+ * The storefront shell's own behaviour: the phone drawer, the desktop rail's tabs, and the
+ * show-more controls. One source for both delivery paths - the store loads it as a file, and the
+ * static export inlines this same file into every page, because the DOM the exporter captures has
+ * already been re-rendered by the app and no longer carries the inline script that shipped it.
+ *
+ * Everything is delegated from the document: the store mounts a Vue app that replaces these nodes
+ * on every render, so a listener bound to a button is a listener thrown away.
+ */
+(function () {
+    function setOpen(open) {
+        var drawer = document.getElementById('mh-menu');
+        var toggle = document.querySelector('.mh__burger');
+        if (!drawer) { return; }
+        drawer.hidden = !open;
+        drawer.classList.toggle('is-open', open);
+        document.body.style.overflow = open ? 'hidden' : '';
+        if (toggle) { toggle.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+    }
+
+    document.addEventListener('click', function (e) {
+        var t = e.target;
+        if (!t || !t.closest) { return; }
+
+        if (t.closest('[data-menu-toggle]')) {
+            e.preventDefault();
+            var drawer = document.getElementById('mh-menu');
+            setOpen(!drawer || drawer.hidden);
+            return;
+        }
+
+        if (t.closest('[data-menu-close]')) {
+            e.preventDefault();
+            setOpen(false);
+            return;
+        }
+
+        var tab = t.closest('[data-tab]');
+        if (tab) {
+            e.preventDefault();
+            var tree = tab.closest('.js-nav');
+            if (!tree) { return; }
+            var wanted = tab.getAttribute('data-tab');
+            [].forEach.call(tree.querySelectorAll('[data-tab]'), function (el) {
+                var on = el.getAttribute('data-tab') === wanted;
+                el.classList.toggle('is-on', on);
+                el.setAttribute('aria-selected', on ? 'true' : 'false');
+            });
+            [].forEach.call(tree.querySelectorAll('[role="tabpanel"]'), function (panel) {
+                panel.hidden = panel.id !== tree.id.replace(/-nav$/, '') + '-panel-' + wanted;
+            });
+            return;
+        }
+
+        var more = t.closest('[data-more-panel]');
+        if (more) {
+            e.preventDefault();
+            var host = more.closest('.js-nav');
+            if (!host) { return; }
+            var panel = document.getElementById(host.id.replace(/-nav$/, '') + '-panel-' + more.getAttribute('data-more-panel'));
+            if (!panel) { return; }
+            var open = more.getAttribute('aria-expanded') !== 'true';
+            [].forEach.call(panel.querySelectorAll('.navtree__row--extra'), function (row) {
+                row.hidden = !open;
+            });
+            more.setAttribute('aria-expanded', open ? 'true' : 'false');
+            more.textContent = open ? (more.getAttribute('data-less') || 'إخفاء المزيد') : (more.getAttribute('data-more') || 'عرض المزيد');
+            return;
+        }
+
+        var newest = t.closest('#newest-more');
+        if (newest) {
+            e.preventDefault();
+            var show = newest.getAttribute('aria-expanded') !== 'true';
+            [].forEach.call(document.querySelectorAll('[data-newest-extra]'), function (cell) {
+                cell.hidden = !show;
+            });
+            newest.setAttribute('aria-expanded', show ? 'true' : 'false');
+            newest.textContent = show ? newest.getAttribute('data-less-label') : newest.getAttribute('data-more-label');
+        }
+    });
+
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') { setOpen(false); }
+    });
+})();
+</script></body></html>

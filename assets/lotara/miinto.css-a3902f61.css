@@ -244,3 +244,13 @@ body { background: #ffffff; color: #000000; }
 .navtree__list--secondary { border-block-start: 1px solid #d9d9d9; margin-block-start: 22px; padding-block-start: 6px; }
 .navtree__stores a { min-height: 56px; font-size: 16px; font-weight: 600; }
 .navtree__plain { display: flex; align-items: center; min-height: 46px; font-size: 14px; color: #8a8a8a; }
+
+/* The drawer's scrim must exist wherever the drawer can open, tablet included. */
+.mh__scrim { display: block; }
+@media (min-width: 901px) and (max-width: 1099px) {
+    .mh__burger { display: inline-flex; }
+    .mh__nav { display: none !important; }
+}
+/* A row that only navigates does not get a chevron: a chevron promises a drill-down. */
+.navtree__list a .navtree__chev { display: none; }
+.navtree__list--secondary a .navtree__chev { display: block; }
