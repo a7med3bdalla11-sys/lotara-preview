@@ -48,6 +48,7 @@ body { background: #ffffff; color: #000000; }
     align-items: center; justify-content: center;
 }
 .mh__burger svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.6; }
+.mh__burger, .mh__logo, .mh__actions { grid-row: 1; }
 .mh__logo { grid-column: 2; justify-self: center; display: inline-flex; }
 .mh__logo img { height: 24px; width: auto; display: block; }
 .mh__actions { grid-column: 1; justify-self: start; display: flex; align-items: center; gap: 14px; }
