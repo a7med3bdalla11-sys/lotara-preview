@@ -133,11 +133,11 @@ body { background: #ffffff; color: #000000; }
 .mh__list--secondary a { min-height: 46px; font-size: 14px; color: #3d3d3d; }
 
 /* --- His categories block: three wide banners, one component, two arrangements -------------- */
-.banners { display: grid; grid-template-columns: 1fr; gap: 16px; }
+.banners { display: grid; grid-template-columns: 1fr; gap: 24px; }
 .banner { position: relative; display: block; overflow: hidden; background: #111; text-decoration: none; }
 .banner__img {
     display: block; width: 100%; height: 100%; object-fit: cover;
-    aspect-ratio: 16 / 9;
+    aspect-ratio: 5 / 2;
     filter: grayscale(.2) contrast(1.04) brightness(.94);
     transition: transform 600ms ease;
 }
@@ -153,7 +153,37 @@ body { background: #ffffff; color: #000000; }
     border-block-end: 1px solid rgba(255,255,255,.8); padding-block-end: 2px;
 }
 @media (min-width: 901px) {
-    .banners { grid-template-columns: repeat(3, 1fr); gap: 20px; }
-    .banner__img { aspect-ratio: 4 / 5; }
+    .banners { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .banner__img { aspect-ratio: 5 / 2; }
     .banner__name { font-size: 26px; }
 }
+
+/* --- One type system across the header -----------------------------------------------------
+   The strip, the labels and the placeholder were drifting apart in face, size and weight. They
+   are all Plex Arabic now, on the same 12-14px rhythm, with the strip using weight and tracking
+   where Miinto uses uppercase (Arabic has no case to lean on). */
+.topbar { font-family: var(--font-sans) !important; }
+.topbar__promise, .topbar__links, .topbar__links a {
+    font-family: var(--font-sans) !important;
+    font-size: 11px !important; font-weight: 600 !important;
+    letter-spacing: .08em !important; color: #fff !important; opacity: .95;
+}
+.mh__nav-inner, .mh__nav-inner a, .mh__tab, .mh__list a, .mh__list--secondary a {
+    font-family: var(--font-sans) !important;
+}
+.mh__nav-inner a { font-size: 14px; font-weight: 600; letter-spacing: .01em; }
+.mh__search input { font-family: var(--font-sans) !important; font-size: 14px; font-weight: 400; }
+
+/* The search is a real field: a bordered rectangle, the magnifier inside it at the leading edge. */
+.mh__search {
+    border: 1px solid #d9d9d9; border-radius: 4px !important;
+    padding: 0 12px; height: 42px; max-width: 1440px; margin: 10px auto;
+    width: calc(100% - 40px);
+}
+.mh__searchrow { padding-block: 2px; }
+.mh__search svg { width: 17px; height: 17px; stroke: #000; stroke-width: 1.6; }
+.mh__search input::placeholder { color: #8a8a8a; font-size: 14px; }
+
+/* The four glyphs share one optical size. */
+.mh__burger svg, .mh__actions .icon-btn svg { width: 22px; height: 22px; stroke-width: 1.5; }
+.mh__logo img { height: 24px; }
