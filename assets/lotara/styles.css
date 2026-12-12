@@ -943,7 +943,6 @@ body.sheet-open .sheet { display: block; }
 .state__frame { border: 1px solid var(--cream-line); padding: var(--s-5); }
 
 /* --- Bottom navigation (phone) ------------------------------------------ */
-.bottomnav { display: none; }
 
 @media (max-width: 1024px) {
   .shops { grid-template-columns: repeat(2, 1fr); gap: var(--s-4); }
@@ -962,16 +961,11 @@ body.sheet-open .sheet { display: block; }
   .tabs::-webkit-scrollbar { display: none; }
   .tabs a { flex: none; white-space: nowrap; }
   .heart { width: 28px; height: 28px; }
-  .bottomnav {
     position: fixed; inset-inline: 0; inset-block-end: 0; z-index: 60;
     display: grid; grid-template-columns: repeat(5, 1fr);
     background: var(--cream); border-block-start: 1px solid var(--cream-line);
     padding-block: 8px 6px;
   }
-  .bottomnav a { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; padding-block: 2px; font-size: 10px; letter-spacing: .02em; color: var(--ink-50); }
-  .bottomnav svg { width: 21px; height: 21px; stroke: currentColor; fill: none; stroke-width: 1.3; }
-  .bottomnav a.is-on { color: var(--ink); }
-  .bottomnav a.is-on::before { content: ""; position: absolute; inset-block-start: -9px; inset-inline: 30%; height: 1px; background: var(--navy); }
 }
 
 /* --- Wave 6: search paths, store list, best sellers, appearance --------- */

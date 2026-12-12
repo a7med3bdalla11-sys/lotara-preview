@@ -14,7 +14,6 @@
 body { overflow-x: clip; }
 
 /* The bar is phone navigation only; the design hides it above 768. */
-@media (min-width: 769px) { .bottomnav { display: none !important; } }
 
 /* Keep the phone bottom bar from covering the last row of the footer. */
 @media (max-width: 768px) { body { padding-block-end: 64px; } }
